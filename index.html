@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>TMC SCHOLA HERALD</title>
+<title>TMC SCHOLA HERALD — 세상과 우리를 영어로 잇는 곳</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TMC SCHOLA HERALD">
+<meta property="og:title" content="TMC SCHOLA HERALD — 세상과 우리를 영어로 잇는 곳">
+<meta property="og:description" content="튼튼영어 마스터클럽 · 스콜라 클래스 학생 기자단 2기 영자신문 아카이브">
+<meta property="og:image" content="https://tmcreporters.github.io/images/hero-poster.jpg">
+<meta property="og:url" content="https://tmcreporters.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TMC SCHOLA HERALD — 세상과 우리를 영어로 잇는 곳">
+<meta name="twitter:image" content="https://tmcreporters.github.io/images/hero-poster.jpg">
 <style>
   /*
    * Three possible physical forms:
@@ -127,6 +136,71 @@
     font-size: 13px;
     color: var(--muted);
     font-family: "Hahmlet", "Pretendard", serif;
+  }
+
+
+  /* Hero Poster Banner */
+  .hero-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 18px;
+    margin: 16px 0 6px;
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    border-radius: 2px;
+  }
+  @media (min-width: 720px) {
+    .hero-banner {
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      padding: 22px 26px;
+    }
+  }
+  .hero-poster {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--rule-soft);
+  }
+  .hero-copy {
+    display: grid;
+    gap: 8px;
+    text-align: center;
+  }
+  @media (min-width: 720px) {
+    .hero-copy { text-align: left; }
+  }
+  .hero-badge {
+    display: inline-block;
+    justify-self: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--gold-bg);
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+  }
+  @media (min-width: 720px) {
+    .hero-badge { justify-self: start; }
+  }
+  .hero-copy h2 {
+    margin: 0;
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: clamp(22px, 3.8vw, 32px);
+    line-height: 1.25;
+    color: var(--navy);
+  }
+  .hero-copy p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
   }
 
   /* Stats & Actions bar */
@@ -672,6 +746,15 @@
     <div class="masthead-tagline">★ Young Reporters, Big Changes! ★</div>
     <p class="masthead-sub">벽에 게시되었던 학생들의 뉴스 기사 아카이브 · 이름·주제별로 언제든 다시 찾아보세요</p>
   </header>
+
+  <section class="hero-banner">
+    <img class="hero-poster" src="images/hero-poster.jpg" alt="SCHOLA HERALD 2027 — 세상과 우리를 영어로 잇는 곳">
+    <div class="hero-copy">
+      <span class="hero-badge">스콜라 클래스 · 학생 기자단 2기 · 2027</span>
+      <h2>세상과 우리를<br>영어로 잇는 곳</h2>
+      <p>튼튼영어 마스터클럽 학생들이 직접 고른 관심 주제로 영문 기사를 쓰고 모은 온라인 아카이브예요. 아래에서 <strong>학생 이름·주제</strong>로 검색하거나 카드를 눌러 <strong>손글씨 원본</strong>까지 함께 볼 수 있어요.</p>
+    </div>
+  </section>
 
   <section class="topbar">
     <div class="edition-stats">
