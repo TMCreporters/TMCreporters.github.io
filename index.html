@@ -681,7 +681,6 @@
     </div>
     <div class="topbar-actions">
       <a class="btn" id="exportBtn" download="tmc-schola-herald-archive.csv" href="#">CSV 내보내기</a>
-      <button type="button" class="btn btn-primary" id="newBtn">+ 기사 등록</button>
     </div>
   </section>
 
@@ -705,9 +704,8 @@
   <footer class="footer-note">
     <div>
       <strong>TMC · Master Scholar Club</strong><br>
-      종이 신문 기사 사진을 피클에게 보내 주시면 글자·질문·원본 이미지까지 정리해 웹사이트에 업데이트해 드려요.
+      Young Reporters, Big Changes! · 학생들의 모든 뉴스 기사는 담당 선생님 확인 후 아카이브에 업데이트됩니다.
     </div>
-    <a class="btn" href="prompt:TMC SCHOLA HERALD에 새 학생 기사 추가하고 싶어">피클로 기사 추가</a>
   </footer>
 </div>
 
@@ -753,10 +751,7 @@
       </form>
     </div>
 
-    <div class="modal-actions">
-      <button type="button" class="btn btn-danger" id="rDeleteBtn">삭제</button>
-      <button type="button" class="btn btn-primary" id="rEditBtn">수정</button>
-    </div>
+
     <div class="confirm-inline" id="rConfirmDel" style="display:none;">
       <span>이 기사를 아카이브에서 지울까요?</span>
       <div style="display:flex;gap:6px;">
@@ -1237,7 +1232,7 @@
   });
   document.getElementById("searchInput").addEventListener("input", function (e) { state.query = e.target.value; render(); });
   document.getElementById("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
-  document.getElementById("newBtn").addEventListener("click", function () { openEditor(null); });
+  var nb = document.getElementById("newBtn"); if (nb) nb.addEventListener("click", function () { openEditor(null); });
   document.getElementById("rClose").addEventListener("click", closeReader);
   document.getElementById("eClose").addEventListener("click", closeEditor);
   document.getElementById("eCancel").addEventListener("click", closeEditor);
@@ -1251,13 +1246,13 @@
     this.textContent = showing ? "손글씨 원본 기사 보기" : "원본 접기";
   });
 
-  document.getElementById("rEditBtn").addEventListener("click", function () {
+  var reb = document.getElementById("rEditBtn"); if (reb) reb.addEventListener("click", function () {
     var id = state.activeId;
     closeReader();
     openEditor(id);
   });
 
-  document.getElementById("rDeleteBtn").addEventListener("click", function () {
+  var rdb = document.getElementById("rDeleteBtn"); if (rdb) rdb.addEventListener("click", function () {
     document.getElementById("rConfirmDel").style.display = "flex";
   });
   document.getElementById("rCancelDel").addEventListener("click", function () {
