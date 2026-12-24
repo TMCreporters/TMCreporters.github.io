@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TMC SCHOLA HERALD</title>
+<style>
+  /*
+   * Three possible physical forms:
+   * 1) A cork classroom bulletin board with pinned clippings
+   * 2) A printed broadsheet English newspaper edition ("TMC SCHOLA HERALD")
+   * 3) A steel archive cabinet with manila index tabs
+   *
+   * Chosen: Printed broadsheet English newspaper edition ("TMC SCHOLA HERALD")
+   * on warm newsprint (#F6F1E7) with deep editorial ink (#171412),
+   * classic navy masthead bar (#102A43) inspired by the real SCHOLA HERALD sheets,
+   * crimson press accent (#9B2C2C), gold star divider (#B7791F),
+   * and responsive multi-column story grid that scales from phone to desktop PC.
+   * Dark mode: evening pressroom charcoal (#151618) with soft cream ink (#EDE7DB).
+   */
+
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FCF9F2;
+    --ink: #171412;
+    --navy: #102A43;
+    --muted: #5C544B;
+    --rule: #102A43;
+    --rule-soft: #CEC5B6;
+    --accent: #9B2C2C;
+    --accent-bg: #F2E2E0;
+    --gold: #8C6214;
+    --gold-bg: #F3EAD3;
+    --teal: #1E5A54;
+    --teal-bg: #DFECE9;
+    --btn-bg: #102A43;
+    --btn-ink: #F6F1E7;
+    --shadow: 0 3px 14px rgba(16, 42, 67, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151618;
+      --surface: #1F2124;
+      --ink: #EDE7DB;
+      --navy: #9CC0E4;
+      --muted: #A9A298;
+      --rule: #9CC0E4;
+      --rule-soft: #35383E;
+      --accent: #E07A73;
+      --accent-bg: #362221;
+      --gold: #E0B866;
+      --gold-bg: #332B19;
+      --teal: #79C2B9;
+      --teal-bg: #1A302E;
+      --btn-bg: #EDE7DB;
+      --btn-ink: #151618;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 16px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  /* Masthead */
+  .masthead {
+    text-align: center;
+    padding: 6px 0 14px;
+    border-bottom: 3px double var(--rule);
+  }
+
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 5px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    font-weight: 600;
+  }
+
+  .masthead h1 {
+    margin: 0;
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: clamp(28px, 6.2vw, 52px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.04;
+    color: var(--navy);
+  }
+
+  .masthead-tagline {
+    margin: 7px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .masthead-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: "Hahmlet", "Pretendard", serif;
+  }
+
+  /* Stats & Actions bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    flex-wrap: wrap;
+  }
+
+  .edition-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .edition-stats strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 16px;
+    margin-right: 3px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button, select, input, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.08s ease, opacity 0.12s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+    opacity: 0.85;
+  }
+
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
+  }
+
+  .btn-danger {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: transparent;
+  }
+
+  /* Search & Filter desk */
+  .desk {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    gap: 10px;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    border-radius: 2px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .search-input::placeholder { color: var(--muted); }
+
+  .select-sort {
+    min-height: 46px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    border-radius: 2px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+
+  .filter-group::-webkit-scrollbar { display: none; }
+
+  .filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    padding-right: 4px;
+    white-space: nowrap;
+  }
+
+  .chip {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--rule-soft);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 2px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .chip.active {
+    background: var(--navy);
+    color: var(--bg);
+    border-color: var(--navy);
+    font-weight: 700;
+  }
+
+  .chip-award.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Student profile banner */
+  .student-banner {
+    margin: 14px 0 4px;
+    padding: 12px 16px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .student-banner h2 {
+    margin: 0;
+    font-family: "Hahmlet", serif;
+    font-size: 19px;
+    color: var(--navy);
+  }
+
+  .student-banner p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Newspaper grid */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 18px;
+  }
+
+  @media (min-width: 680px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .articles-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .story {
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    min-width: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .story:hover {
+    box-shadow: var(--shadow);
+  }
+
+  .story:active {
+    transform: translateY(1px);
+    opacity: 0.9;
+  }
+
+  .story-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--rule-soft);
+    background: var(--bg);
+  }
+
+  .story-content {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+
+  .story-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .story-topic {
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .story-date {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .story-title {
+    margin: 0;
+    font-family: "Hahmlet", Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: break-word;
+    color: var(--navy);
+  }
+
+  .story-byline {
+    font-size: 12.5px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .story-byline span {
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 5px;
+  }
+
+  .story-excerpt {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .badges {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 2px;
+  }
+
+  .badge-award {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .badge-sheet {
+    background: var(--gold-bg);
+    color: var(--gold);
+  }
+
+  .badge-cmt {
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    border: 1px dashed var(--rule-soft);
+  }
+
+  .empty h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-family: "Hahmlet", serif;
+  }
+
+  .footer-note {
+    margin-top: 26px;
+    padding: 14px 16px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-note strong { color: var(--ink); }
+
+  /* Modal / Sheet */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 16, 0.62);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .backdrop.open { display: flex; }
+
+  @media (min-width: 700px) {
+    .backdrop { align-items: center; padding: 24px; }
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 700px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--bg);
+    color: var(--ink);
+    border-top: 3px solid var(--rule);
+    padding: 18px 18px calc(28px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow);
+  }
+
+  @media (min-width: 700px) {
+    .sheet { border: 2px solid var(--rule); padding: 24px 26px; border-radius: 2px; }
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-soft);
+    margin-bottom: 14px;
+  }
+
+  .sheet-head h2 {
+    margin: 4px 0 0;
+    font-family: "Hahmlet", serif;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .close-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--rule-soft);
+    background: transparent;
+    color: var(--ink);
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .reader-photo {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    margin: 12px 0;
+    display: block;
+  }
+
+  .reader-body {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-size: 16.5px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin: 14px 0;
+  }
+
+  .reader-box {
+    margin: 14px 0;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--rule-soft);
+    font-size: 14.5px;
+    white-space: pre-wrap;
+  }
+
+  .reader-box-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+  }
+
+  .reader-box.ideas {
+    background: var(--gold-bg);
+    border-color: var(--gold);
+  }
+  .reader-box.ideas .reader-box-title { color: var(--gold); }
+
+  .sheet-toggle {
+    margin: 10px 0;
+  }
+
+  .original-sheet {
+    width: 100%;
+    border: 1px solid var(--rule);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .comments-sec {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .comments-sec h3 { margin: 0 0 10px; font-size: 15px; }
+
+  .cmt-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 14px;
+  }
+
+  .cmt-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .cmt-form { display: grid; gap: 8px; margin-top: 12px; }
+
+  .field { display: grid; gap: 4px; margin-bottom: 12px; }
+  .field label { font-size: 13px; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--rule-soft);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 2px;
+    font-size: 15px;
+  }
+  .field textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .confirm-inline {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>VOL. 1 · TMC ARCHIVE</span>
+      <span id="todayDate"></span>
+      <span>튼튼영어 마스터클럽</span>
+    </div>
+    <h1>TMC SCHOLA HERALD</h1>
+    <div class="masthead-tagline">★ Young Reporters, Big Changes! ★</div>
+    <p class="masthead-sub">벽에 게시되었던 학생들의 뉴스 기사 아카이브 · 이름·주제별로 언제든 다시 찾아보세요</p>
+  </header>
+
+  <section class="topbar">
+    <div class="edition-stats">
+      <span><strong id="statArticles">0</strong>기사</span>
+      <span><strong id="statStudents">0</strong>리포터</span>
+      <span><strong id="statAwards">0</strong>수상작</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" id="exportBtn" download="tmc-schola-herald-archive.csv" href="#">CSV 내보내기</a>
+      <button type="button" class="btn btn-primary" id="newBtn">+ 기사 등록</button>
+    </div>
+  </section>
+
+  <section class="desk">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="학생 이름(예: Ella, Grace), 제목, 주제, 본문 검색...">
+      <select id="sortSelect" class="select-sort" aria-label="정렬">
+        <option value="newest">최신순</option>
+        <option value="oldest">오래된순</option>
+        <option value="student">이름순</option>
+      </select>
+    </div>
+
+    <div class="filter-group" id="studentFilters"></div>
+    <div class="filter-group" id="topicFilters"></div>
+  </section>
+
+  <div id="studentBanner"></div>
+  <main id="articleGrid" class="articles-grid"></main>
+
+  <footer class="footer-note">
+    <div>
+      <strong>TMC · Master Scholar Club</strong><br>
+      종이 신문 기사 사진을 피클에게 보내 주시면 글자·질문·원본 이미지까지 정리해 웹사이트에 업데이트해 드려요.
+    </div>
+    <a class="btn" href="prompt:TMC SCHOLA HERALD에 새 학생 기사 추가하고 싶어">피클로 기사 추가</a>
+  </footer>
+</div>
+
+<!-- Reader Modal -->
+<div class="backdrop" id="readerModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="story-kicker" id="rKicker"></div>
+        <h2 id="rTitle"></h2>
+        <div class="story-byline" id="rByline" style="margin-top:6px;"></div>
+      </div>
+      <button type="button" class="close-btn" id="rClose" aria-label="닫기">×</button>
+    </div>
+    <div class="badges" id="rBadges"></div>
+    <img id="rPhoto" class="reader-photo" alt="" style="display:none;">
+    <div class="reader-body" id="rBody"></div>
+
+    <div class="reader-box ideas" id="rIdeasBox" style="display:none;">
+      <div class="reader-box-title">MY IDEAS · 독자 질문</div>
+      <div id="rIdeas"></div>
+    </div>
+
+    <div class="reader-box" id="rFeedbackBox" style="display:none;">
+      <div class="reader-box-title">TEACHER'S NOTE · 선생님 한마디</div>
+      <div id="rFeedback"></div>
+    </div>
+
+    <div class="sheet-toggle" id="rSheetWrap" style="display:none;">
+      <button type="button" class="btn" id="rSheetBtn">손글씨 원본 기사 보기</button>
+      <img id="rSheetImg" class="original-sheet" alt="원본 신문지" style="display:none;">
+    </div>
+
+    <div class="comments-sec">
+      <h3 id="rCmtHeading">댓글</h3>
+      <div id="rCmtList"></div>
+      <form class="cmt-form" id="cmtForm">
+        <div class="field-row">
+          <input type="text" id="cmtAuthor" placeholder="작성자 (예: Grace / Teacher)" maxlength="30" required>
+          <input type="text" id="cmtText" placeholder="응원이나 질문 답변 남기기" maxlength="200" required>
+        </div>
+        <button type="submit" class="btn">댓글 등록</button>
+      </form>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger" id="rDeleteBtn">삭제</button>
+      <button type="button" class="btn btn-primary" id="rEditBtn">수정</button>
+    </div>
+    <div class="confirm-inline" id="rConfirmDel" style="display:none;">
+      <span>이 기사를 아카이브에서 지울까요?</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn" id="rCancelDel">취소</button>
+        <button type="button" class="btn btn-danger" id="rConfirmDelBtn">네, 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Editor Modal -->
+<div class="backdrop" id="editorModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="editorHeading">새 기사 등록</h2>
+      <button type="button" class="close-btn" id="eClose" aria-label="닫기">×</button>
+    </div>
+    <form id="editorForm">
+      <div class="field">
+        <label for="fTitle">기사 제목</label>
+        <input type="text" id="fTitle" required maxlength="120">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fStudent">학생 이름</label>
+          <input type="text" id="fStudent" required maxlength="40">
+        </div>
+        <div class="field">
+          <label for="fDate">작성일</label>
+          <input type="date" id="fDate">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fTopic">주제</label>
+          <select id="fTopic">
+            <option value="Culture">Culture (문화·음식)</option>
+            <option value="School Life">School Life (목표·학교)</option>
+            <option value="World">World (세계)</option>
+            <option value="Science & AI">Science &amp; AI (과학·AI)</option>
+            <option value="Sports">Sports (스포츠)</option>
+            <option value="Environment">Environment (환경)</option>
+            <option value="Opinion">Opinion (생각·칼럼)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fAward">수상 배지 (선택)</label>
+          <select id="fAward">
+            <option value="">없음</option>
+            <option value="최다 기고상">최다 기고상</option>
+            <option value="우수 주제상">우수 주제상</option>
+            <option value="베스트 댓글상">베스트 댓글상</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fBody">기사 본문</label>
+        <textarea id="fBody" required></textarea>
+      </div>
+      <div class="field">
+        <label for="fIdeas">MY IDEAS · 독자 질문 (선택)</label>
+        <textarea id="fIdeas" style="min-height:66px;"></textarea>
+      </div>
+      <div class="field">
+        <label for="fFeedback">선생님 한마디 (선택)</label>
+        <textarea id="fFeedback" style="min-height:66px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="eCancel">취소</button>
+        <button type="submit" class="btn btn-primary">저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ART_PREFIX = "art_";
+  var CMT_PREFIX = "cmt_";
+  var SEED_KEY = "meta_tmc_seeded_v2";
+
+  var REAL_ARTICLES = [
+    {
+      id: "grace_20261221",
+      title: "Three Goals for a Better 2027",
+      student: "Grace",
+      cls: "SCHOLA HERALD",
+      topic: "School Life",
+      date: "2026-12-21",
+      award: "",
+      thumb: "images/grace-2027goals.jpg",
+      sheet: "images/grace-sheet.jpg",
+      body: "As 2027 approaches, I have set three goals to improve my daily life. My first goal is to make a plan and follow though with it because I did not always follow my plans this year. My second goal is to read more than five books a month. I did not read many books this year, so I want to read more in 2027. My third goal is to complete my homework without procrastinating. I sometimes put off my homework and end up forgetting about it. By the end of 2027, I hope to achieve all three goals by following my own schedule, reading more books, and completing my homework on time.",
+      ideas: "1. Do you have any goals for 2027?",
+      feedback: ""
+    },
+    {
+      id: "anna_20261218",
+      title: "Building Better Habits in 2027.",
+      student: "Anna",
+      cls: "SCHOLA HERALD",
+      topic: "School Life",
+      date: "2026-12-18",
+      award: "",
+      thumb: "images/anna-habits.jpg",
+      sheet: "images/anna-sheet.jpg",
+      body: "Do you have any plans for the new year? I do! In 2027, I want to build better habits by doing my home work on time and spending less time on my phone. My first goal is to stop putting off my homework. I often delay my homework, so I cannot always do my best. To achieve this goal, I will decide a specific time do my homework every day. My second goal is to reduce the time I spend on my phone because I use it too much. I will set a time limit for using my phone and try to find a new hobby. I hope I can achieve these goals and develop better habits in 2027.",
+      ideas: "Q. What habits do you want to change in 2027?\nQ. How can you spend less time on your phone?",
+      feedback: ""
+    },
+    {
+      id: "owen_20261027",
+      title: "Hanjungsun and chapssaltteok",
+      student: "Owen",
+      cls: "SCHOLA HERALD",
+      topic: "Culture",
+      date: "2026-10-27",
+      award: "",
+      thumb: "images/owen-chapssaltteok.jpg",
+      sheet: "images/owen-sheet.jpg",
+      body: "Hanjungsun is a shop known to Koreans for it's chapssaltteok, a Korean rice cake snack. The shop offers different kinds of chapssaltteok, including regular and yogurt varieties. Because it is a trend these days, there is always a queue. I first tried the snack when my aunt bought it for me, my favorite types are strawberry-yogurt and blueberry-yogurt chapssaltteok. These different flavors show how a traditional rice cake can be served in new ways. If you haven't tried Hanjungsun, you're missing out!",
+      ideas: "",
+      feedback: ""
+    },
+    {
+      id: "ella_garlic",
+      title: "Most of korean foods are made based on garlic",
+      student: "Ella K.",
+      cls: "SCHOLA HERALD",
+      topic: "Culture",
+      date: "",
+      award: "",
+      thumb: "images/ella-garlic.jpg",
+      sheet: "images/ella-sheet.jpg",
+      body: "Do you know the ingredient that most korean food use? It's garlic. garlic is an important ingredient in many korean dishes. It is used to add flavor to foods such as kimch and galbi. Garlic can also be found in some tteokbokki recipes and sauces. Because it is used in many different dishes, galic is a familiar ingredient in Korean cooking. Korea is ranked as the contry wich consume the most garlic out of the contries in the world. I think that many korean people enjoy the taste of garlic.",
+      ideas: "Q. Do you like food that made with garlic? What is it?",
+      feedback: ""
+    }
+  ];
+
+  var state = {
+    articles: [],
+    commentsByArt: {},
+    query: "",
+    student: "ALL",
+    topic: "ALL",
+    sort: "newest",
+    activeId: null,
+    editingId: null
+  };
+
+  function safeParse(str) {
+    try { return JSON.parse(str); } catch (e) { return null; }
+  }
+
+  function loadAll() {
+    if (!localStorage.getItem(SEED_KEY)) {
+      localStorage.removeItem(ART_PREFIX + "sample_michaela_01");
+      REAL_ARTICLES.forEach(function (a) {
+        if (!localStorage.getItem(ART_PREFIX + a.id)) {
+          localStorage.setItem(ART_PREFIX + a.id, JSON.stringify(a));
+        }
+      });
+      localStorage.setItem(SEED_KEY, "1");
+    }
+
+    var arts = [];
+    var cmts = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (!key) continue;
+      if (key.indexOf(ART_PREFIX) === 0) {
+        var val = safeParse(localStorage.getItem(key));
+        if (val && val.id && val.title) arts.push(val);
+      } else if (key.indexOf(CMT_PREFIX) === 0) {
+        var c = safeParse(localStorage.getItem(key));
+        if (c && c.articleId && c.text) {
+          if (!cmts[c.articleId]) cmts[c.articleId] = [];
+          cmts[c.articleId].push(c);
+        }
+      }
+    }
+    if (arts.length === 0) {
+      arts = REAL_ARTICLES.slice();
+    }
+    Object.keys(cmts).forEach(function (aid) {
+      cmts[aid].sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+    });
+    state.articles = arts;
+    state.commentsByArt = cmts;
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function uniqueSorted(arr) {
+    var map = {};
+    arr.forEach(function (v) { if (v) map[v] = true; });
+    return Object.keys(map).sort(function (a, b) { return a.localeCompare(b, "ko"); });
+  }
+
+  function filteredArticles() {
+    var q = state.query.trim().toLowerCase();
+    var list = state.articles.filter(function (a) {
+      if (state.student !== "ALL" && a.student !== state.student) return false;
+      if (state.topic === "AWARD" && !a.award) return false;
+      if (state.topic !== "ALL" && state.topic !== "AWARD" && a.topic !== state.topic) return false;
+      if (q) {
+        var hay = [a.title, a.student, a.cls, a.topic, a.body, a.ideas, a.feedback, a.award].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) {
+      var da = a.date || "0000-00-00";
+      var db = b.date || "0000-00-00";
+      if (state.sort === "oldest") return da.localeCompare(db);
+      if (state.sort === "student") return (a.student || "").localeCompare(b.student || "", "ko");
+      return db.localeCompare(da);
+    });
+    return list;
+  }
+
+  function renderStats() {
+    document.getElementById("statArticles").textContent = String(state.articles.length);
+    document.getElementById("statStudents").textContent = String(uniqueSorted(state.articles.map(function (a) { return a.student; })).length);
+    document.getElementById("statAwards").textContent = String(state.articles.filter(function (a) { return !!a.award; }).length);
+  }
+
+  function renderFilters() {
+    var sf = document.getElementById("studentFilters");
+    sf.innerHTML = "";
+    sf.appendChild(el("span", "filter-label", "리포터"));
+    var students = uniqueSorted(state.articles.map(function (a) { return a.student; }));
+    var allBtn = el("button", "chip" + (state.student === "ALL" ? " active" : ""), "전체 (" + state.articles.length + ")");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", function () { state.student = "ALL"; render(); });
+    sf.appendChild(allBtn);
+    students.forEach(function (name) {
+      var cnt = state.articles.filter(function (a) { return a.student === name; }).length;
+      var btn = el("button", "chip" + (state.student === name ? " active" : ""), name + " (" + cnt + ")");
+      btn.type = "button";
+      btn.addEventListener("click", function () { state.student = name; render(); });
+      sf.appendChild(btn);
+    });
+
+    var tf = document.getElementById("topicFilters");
+    tf.innerHTML = "";
+    tf.appendChild(el("span", "filter-label", "주제"));
+    var topics = uniqueSorted(state.articles.map(function (a) { return a.topic; }));
+    var tAll = el("button", "chip" + (state.topic === "ALL" ? " active" : ""), "전체");
+    tAll.type = "button";
+    tAll.addEventListener("click", function () { state.topic = "ALL"; render(); });
+    tf.appendChild(tAll);
+
+    var awardBtn = el("button", "chip chip-award" + (state.topic === "AWARD" ? " active" : ""), "★ 수상작");
+    awardBtn.type = "button";
+    awardBtn.addEventListener("click", function () { state.topic = "AWARD"; render(); });
+    tf.appendChild(awardBtn);
+
+    topics.forEach(function (tp) {
+      var btn = el("button", "chip" + (state.topic === tp ? " active" : ""), tp);
+      btn.type = "button";
+      btn.addEventListener("click", function () { state.topic = tp; render(); });
+      tf.appendChild(btn);
+    });
+  }
+
+  function renderStudentBanner(list) {
+    var box = document.getElementById("studentBanner");
+    box.innerHTML = "";
+    if (state.student === "ALL") return;
+    var wrap = el("div", "student-banner");
+    var left = el("div");
+    left.appendChild(el("h2", "", state.student + " 리포터 모아보기"));
+    left.appendChild(el("p", "", "총 " + list.length + "편 기록"));
+    var reset = el("button", "btn", "전체 보기");
+    reset.type = "button";
+    reset.addEventListener("click", function () { state.student = "ALL"; render(); });
+    wrap.appendChild(left);
+    wrap.appendChild(reset);
+    box.appendChild(wrap);
+  }
+
+  function renderGrid(list) {
+    var grid = document.getElementById("articleGrid");
+    grid.innerHTML = "";
+    if (list.length === 0) {
+      var emp = el("div", "empty");
+      emp.appendChild(el("h3", "", "조건에 맞는 기사가 없어요"));
+      emp.appendChild(el("p", "", "다른 검색어나 학생 이름을 눌러 보세요."));
+      grid.appendChild(emp);
+      return;
+    }
+    list.forEach(function (a) {
+      var card = el("article", "story");
+      card.tabIndex = 0;
+
+      if (a.thumb) {
+        var img = document.createElement("img");
+        img.className = "story-thumb";
+        img.src = a.thumb;
+        img.alt = a.title;
+        img.loading = "lazy";
+        card.appendChild(img);
+      }
+
+      var content = el("div", "story-content");
+      var kicker = el("div", "story-kicker");
+      kicker.appendChild(el("span", "story-topic", a.topic || "General"));
+      kicker.appendChild(el("span", "story-date", a.date || "날짜 미기재"));
+      content.appendChild(kicker);
+
+      content.appendChild(el("h3", "story-title", a.title));
+      var by = el("div", "story-byline", "By " + a.student);
+      if (a.cls) by.appendChild(el("span", "", "· " + a.cls));
+      content.appendChild(by);
+      content.appendChild(el("p", "story-excerpt", a.body));
+
+      var badges = el("div", "badges");
+      if (a.award) badges.appendChild(el("span", "badge badge-award", "★ " + a.award));
+      if (a.sheet) badges.appendChild(el("span", "badge badge-sheet", "원본 있음"));
+      var cCount = (state.commentsByArt[a.id] || []).length;
+      if (cCount > 0) badges.appendChild(el("span", "badge badge-cmt", "댓글 " + cCount));
+      if (badges.childNodes.length > 0) content.appendChild(badges);
+
+      card.appendChild(content);
+      card.addEventListener("click", function () { openReader(a.id); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openReader(a.id); }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function csvCell(v) {
+    return '"' + String(v || "").replace(/"/g, '""') + '"';
+  }
+
+  function updateExportLink() {
+    var rows = [["작성일", "학생", "주제", "수상", "제목", "본문", "MY IDEAS", "선생님한마디"].join(",")];
+    state.articles.forEach(function (a) {
+      rows.push([
+        csvCell(a.date), csvCell(a.student), csvCell(a.topic), csvCell(a.award),
+        csvCell(a.title), csvCell(a.body), csvCell(a.ideas), csvCell(a.feedback)
+      ].join(","));
+    });
+    var blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var btn = document.getElementById("exportBtn");
+    if (btn.dataset.url) URL.revokeObjectURL(btn.dataset.url);
+    var url = URL.createObjectURL(blob);
+    btn.href = url;
+    btn.dataset.url = url;
+  }
+
+  function render() {
+    renderStats();
+    renderFilters();
+    var list = filteredArticles();
+    renderStudentBanner(list);
+    renderGrid(list);
+    updateExportLink();
+  }
+
+  function openReader(id) {
+    var a = state.articles.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    state.activeId = id;
+    document.getElementById("rConfirmDel").style.display = "none";
+
+    var kicker = document.getElementById("rKicker");
+    kicker.innerHTML = "";
+    kicker.appendChild(el("span", "story-topic", a.topic || "General"));
+    kicker.appendChild(el("span", "story-date", a.date || "날짜 미기재"));
+
+    document.getElementById("rTitle").textContent = a.title;
+    var by = document.getElementById("rByline");
+    by.textContent = "By " + a.student;
+    if (a.cls) by.appendChild(el("span", "", " · " + a.cls));
+
+    var rb = document.getElementById("rBadges");
+    rb.innerHTML = "";
+    if (a.award) rb.appendChild(el("span", "badge badge-award", "★ " + a.award));
+
+    var p = document.getElementById("rPhoto");
+    if (a.thumb) { p.src = a.thumb; p.alt = a.title; p.style.display = "block"; }
+    else { p.style.display = "none"; }
+
+    document.getElementById("rBody").textContent = a.body;
+
+    var ib = document.getElementById("rIdeasBox");
+    if (a.ideas) { document.getElementById("rIdeas").textContent = a.ideas; ib.style.display = "block"; }
+    else { ib.style.display = "none"; }
+
+    var fb = document.getElementById("rFeedbackBox");
+    if (a.feedback) { document.getElementById("rFeedback").textContent = a.feedback; fb.style.display = "block"; }
+    else { fb.style.display = "none"; }
+
+    var sw = document.getElementById("rSheetWrap");
+    var si = document.getElementById("rSheetImg");
+    var sb = document.getElementById("rSheetBtn");
+    if (a.sheet) {
+      sw.style.display = "block";
+      si.src = a.sheet;
+      si.style.display = "none";
+      sb.textContent = "손글씨 원본 기사 보기";
+    } else {
+      sw.style.display = "none";
+    }
+
+    renderComments(id);
+    document.getElementById("readerModal").classList.add("open");
+  }
+
+  function renderComments(id) {
+    var cmts = state.commentsByArt[id] || [];
+    document.getElementById("rCmtHeading").textContent = "댓글 (" + cmts.length + ")";
+    var box = document.getElementById("rCmtList");
+    box.innerHTML = "";
+    if (cmts.length === 0) {
+      var msg = el("p", "", "아직 댓글이 없어요. 첫 응원 한마디나 질문 답변을 남겨 보세요!");
+      msg.style.color = "var(--muted)";
+      msg.style.fontSize = "13px";
+      box.appendChild(msg);
+      return;
+    }
+    cmts.forEach(function (c) {
+      var item = el("div", "cmt-item");
+      var meta = el("div", "cmt-meta");
+      meta.appendChild(el("strong", "", c.author));
+      meta.appendChild(el("span", "", c.date || ""));
+      item.appendChild(meta);
+      item.appendChild(el("div", "", c.text));
+      box.appendChild(item);
+    });
+  }
+
+  function closeReader() {
+    document.getElementById("readerModal").classList.remove("open");
+    state.activeId = null;
+  }
+
+  function openEditor(id) {
+    state.editingId = id || null;
+    var heading = document.getElementById("editorHeading");
+    var today = new Date().toISOString().slice(0, 10);
+    if (id) {
+      var a = state.articles.filter(function (x) { return x.id === id; })[0];
+      if (!a) return;
+      heading.textContent = "기사 수정";
+      document.getElementById("fTitle").value = a.title || "";
+      document.getElementById("fStudent").value = a.student || "";
+      document.getElementById("fDate").value = a.date || "";
+      document.getElementById("fTopic").value = a.topic || "Culture";
+      document.getElementById("fAward").value = a.award || "";
+      document.getElementById("fBody").value = a.body || "";
+      document.getElementById("fIdeas").value = a.ideas || "";
+      document.getElementById("fFeedback").value = a.feedback || "";
+    } else {
+      heading.textContent = "새 기사 등록";
+      document.getElementById("editorForm").reset();
+      document.getElementById("fDate").value = today;
+    }
+    document.getElementById("editorModal").classList.add("open");
+  }
+
+  function closeEditor() {
+    document.getElementById("editorModal").classList.remove("open");
+    state.editingId = null;
+  }
+
+  document.getElementById("todayDate").textContent = new Date().toLocaleDateString("ko-KR", {
+    year: "numeric", month: "short", day: "numeric", weekday: "short"
+  });
+  document.getElementById("searchInput").addEventListener("input", function (e) { state.query = e.target.value; render(); });
+  document.getElementById("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+  document.getElementById("newBtn").addEventListener("click", function () { openEditor(null); });
+  document.getElementById("rClose").addEventListener("click", closeReader);
+  document.getElementById("eClose").addEventListener("click", closeEditor);
+  document.getElementById("eCancel").addEventListener("click", closeEditor);
+  document.getElementById("readerModal").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeReader(); });
+  document.getElementById("editorModal").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeEditor(); });
+
+  document.getElementById("rSheetBtn").addEventListener("click", function () {
+    var si = document.getElementById("rSheetImg");
+    var showing = si.style.display === "block";
+    si.style.display = showing ? "none" : "block";
+    this.textContent = showing ? "손글씨 원본 기사 보기" : "원본 접기";
+  });
+
+  document.getElementById("rEditBtn").addEventListener("click", function () {
+    var id = state.activeId;
+    closeReader();
+    openEditor(id);
+  });
+
+  document.getElementById("rDeleteBtn").addEventListener("click", function () {
+    document.getElementById("rConfirmDel").style.display = "flex";
+  });
+  document.getElementById("rCancelDel").addEventListener("click", function () {
+    document.getElementById("rConfirmDel").style.display = "none";
+  });
+  document.getElementById("rConfirmDelBtn").addEventListener("click", function () {
+    var id = state.activeId;
+    if (!id) return;
+    localStorage.removeItem(ART_PREFIX + id);
+    (state.commentsByArt[id] || []).forEach(function (c) {
+      localStorage.removeItem(CMT_PREFIX + id + "_" + c.id);
+    });
+    closeReader();
+    loadAll();
+    render();
+  });
+
+  document.getElementById("editorForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var prev = state.editingId ? state.articles.filter(function (x) { return x.id === state.editingId; })[0] : null;
+    var id = state.editingId || (Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6));
+    var art = {
+      id: id,
+      title: document.getElementById("fTitle").value.trim(),
+      student: document.getElementById("fStudent").value.trim(),
+      cls: prev && prev.cls ? prev.cls : "SCHOLA HERALD",
+      topic: document.getElementById("fTopic").value,
+      date: document.getElementById("fDate").value,
+      award: document.getElementById("fAward").value,
+      thumb: prev && prev.thumb ? prev.thumb : "",
+      sheet: prev && prev.sheet ? prev.sheet : "",
+      body: document.getElementById("fBody").value.trim(),
+      ideas: document.getElementById("fIdeas").value.trim(),
+      feedback: document.getElementById("fFeedback").value.trim()
+    };
+    localStorage.setItem(ART_PREFIX + id, JSON.stringify(art));
+    closeEditor();
+    loadAll();
+    render();
+  });
+
+  document.getElementById("cmtForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!state.activeId) return;
+    var author = document.getElementById("cmtAuthor").value.trim();
+    var text = document.getElementById("cmtText").value.trim();
+    if (!author || !text) return;
+    var cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    var cmt = {
+      id: cid,
+      articleId: state.activeId,
+      author: author,
+      text: text,
+      date: new Date().toISOString().slice(0, 10),
+      createdAt: Date.now()
+    };
+    localStorage.setItem(CMT_PREFIX + state.activeId + "_" + cid, JSON.stringify(cmt));
+    document.getElementById("cmtText").value = "";
+    loadAll();
+    renderComments(state.activeId);
+    render();
+  });
+
+  loadAll();
+  render();
+})();
+</script>
+</body>
+</html>
