@@ -807,6 +807,11 @@
     <img id="rPhoto" class="reader-photo" alt="" style="display:none;">
     <div class="reader-body" id="rBody"></div>
 
+    <div class="reader-box" id="rHeadlineBox" style="display:none;">
+      <div class="reader-box-title">TODAY'S HEADLINE</div>
+      <div id="rHeadline"></div>
+    </div>
+
     <div class="reader-box ideas" id="rIdeasBox" style="display:none;">
       <div class="reader-box-title">MY IDEAS · 독자 질문</div>
       <div id="rIdeas"></div>
@@ -914,9 +919,84 @@
 (function () {
   var ART_PREFIX = "art_";
   var CMT_PREFIX = "cmt_";
-  var SEED_KEY = "meta_tmc_seeded_v2";
+  var SEED_KEY = "meta_tmc_seeded_v3";
 
   var REAL_ARTICLES = [
+    {
+      id: "della_20261229",
+      title: "100 Days of Deception: Love and Loss",
+      student: "Della",
+      cls: "SCHOLA HERALD",
+      topic: "Culture",
+      date: "2026-12-29",
+      award: "",
+      thumb: "images/della-100days.jpg",
+      sheet: "images/della-sheet.jpg",
+      body: "Have you ever watched a drama that made you feel sad? 100 Days of Deception is a drama set during the Japanese colonial era in Korea. The drama is filled with love. It tells the story of two people who fall in love, Lee Ga-gyeong and Kim Tae-woong. I felt sad that only Lee Ga-gyeong survived in the end. I wish the drama had a happier ending. The love story and the sad ending made this drama memorable for me.",
+      ideas: "1. Have you watched 100 Day of Deception?\n2. Who is your favorite character in the drama?",
+      feedback: "",
+      headline: ""
+    },
+    {
+      id: "ben_20261218",
+      title: "A New Beginning for Bukangi the Shark",
+      student: "Ben",
+      cls: "SCHOLA HERALD",
+      topic: "Environment",
+      date: "2026-12-18",
+      award: "",
+      thumb: "images/ben-bukangi.jpg",
+      sheet: "images/ben-sheet.jpg",
+      body: "Do you know Bukangi? Bukangi is a shark that became famous after it was found in a waterfront park in Busan. Many people came to see it. Bukangi is a large, dark-colored shark. It is not easy to see a shark like Bukangi. I love Bukangi, because it is famous and I like sharks. I think it was difficult for such a big shark to live in Busan North Port. Bukangi is no longer in the small waterfront, and I hope it has returned to the sea. I think the sea is a better place for it to live. I hope Bukangi can live safely and happily in the sea. Good luck with your new beginning, Bukangi!",
+      ideas: "1. Why do you think the sea is a better place for Bukangi to live?\n2. What would you like to say to Bukangi?",
+      feedback: "",
+      headline: ""
+    },
+    {
+      id: "henry_20261220",
+      title: "A Person Who Did Best For Disability Rights",
+      student: "Henry",
+      cls: "SCHOLA HERALD",
+      topic: "World",
+      date: "2026-12-20",
+      award: "",
+      thumb: "images/henry-disabilityrights.jpg",
+      sheet: "images/henry-sheet.jpg",
+      body: "we sometimes tend to ignore disability rights. But Imagine if your child had a disability. You will raise awareness of your child's rights. \"geon-Gyeong-Cheol\" did his best for his disabled son. when his wife gave birth to his son, he found out that his son had autism. So his wife asked for a divorce and Gyeong Cheol became alone with his son. In 2026, his story was Introduced on TV program \"실화 탐사대\". Many people donated to him, And he made the \"peter pan foundation\". Sadly, he passed away in 2026. 9. 5. But his foundation is still working for disabled people. I realized that even small efforts can make big difference.",
+      ideas: "If you have disabled child, what will you do for your child? Why?\n(visit https://튼마클-12월기사-henry-참고자료.enn.kr/ to learn more.)",
+      feedback: "",
+      headline: "Anyone Can Dream (Including you... maybe?!)"
+    },
+    {
+      id: "ria_20261218",
+      title: "Hong Jung-wook: A Lesson in Perseverance",
+      student: "Ria",
+      cls: "SCHOLA HERALD",
+      topic: "Opinion",
+      date: "2026-12-18",
+      award: "",
+      thumb: "images/ria-hongjungwook.jpg",
+      sheet: "images/ria-sheet.jpg",
+      body: "Hong Jung-wook is an entrepreneur and author whose perseverance inspires me. He graduated from \"Havard University\" and became a member of South Korea's National Assembly in 2008. Now he works as an entrepreneur and an author The reason I chose to write about him is that I admire his perseverance. When he first came to the United states, he was not good at english. However, he memorized many English words and eventuall becam good at it. His experience inspire me to develop the same perseverance in my own life.",
+      ideas: "• Do you think \"Hong Jung-wook\" shows perseverance?\n• If you could introduce an inspiring person, whon would you chosse?",
+      feedback: "",
+      headline: ""
+    },
+    {
+      id: "lizzie_20261209",
+      title: "The Lioness who could not see.",
+      student: "Lizzie Teacher",
+      cls: "SCHOLA HERALD",
+      topic: "Environment",
+      date: "2026-12-09",
+      award: "",
+      thumb: "images/lizzie-lioness.jpg",
+      sheet: "images/lizzie-sheet.jpg",
+      body: "In South Africa, there is a big park called Addo Elephant National Park. A lioness named Josie lived there. when Josie got older, her eyes became sick. little by little, she lost her sight. In the end. she was completely blind, In the wild, life is very hard for a blind lion. A lion has to see to hunt, and if it can't hunt, it cant eat. Most people thought Josie would not live long. But Josie was not alone. she had two daughters, Dawn and Duffy, and they never left their mother. Josie could not see the World, but she could feel her daughter's love every day.",
+      ideas: "♡♡ If someone you love needed your help every day, what would you do for them?",
+      feedback: "",
+      headline: "Mom, we are here with you!"
+    },
     {
       id: "grace_20261221",
       title: "Three Goals for a Better 2027",
@@ -1228,6 +1308,10 @@
     else { p.style.display = "none"; }
 
     document.getElementById("rBody").textContent = a.body;
+
+    var hb = document.getElementById("rHeadlineBox");
+    if (a.headline) { document.getElementById("rHeadline").textContent = a.headline; hb.style.display = "block"; }
+    else { hb.style.display = "none"; }
 
     var ib = document.getElementById("rIdeasBox");
     if (a.ideas) { document.getElementById("rIdeas").textContent = a.ideas; ib.style.display = "block"; }
